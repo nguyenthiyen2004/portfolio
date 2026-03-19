@@ -6,9 +6,8 @@
 
 .skills__grid_container {
     display: grid;
-    grid-template-columns: repeat(3, minmax(100px, 1fr));
-    grid-template-rows: repeat(2, minmax(320px, auto));
-    gap: 12px;
+    grid-template-columns: 1.1fr 1.4fr;
+    gap: 24px;
 }
 
 .skills__grid_item_header {
@@ -41,177 +40,211 @@
 
     &:nth-child(1) {
         border: none;
-        background: url("../../assets/cat1.jpeg") center / cover no-repeat;
+        background: url("../../assets/cat1.jpg") center / cover no-repeat;
+        padding: 0;
+        height: 420px;
     }
 
     &:nth-child(2) {
-        grid-column: span 2;
+        grid-column: span 1;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
+        gap: 0.8rem;
+        padding: 2rem;
+        height: 420px;
 
-        & .icons-list-wrapper {
-            overflow: hidden;
-            margin-top: 8px;
-            display: flex;
-            gap: 12px;
+        & .skills__grid_item_header {
+            flex-shrink: 0;
+            margin-bottom: 0.3rem;
 
-            &:nth-child(1)>.icons-list {
-                animation: move-left 30s linear infinite;
+            & h2 {
+                font-size: 1.4rem;
             }
 
-            &:nth-child(2)>.icons-list {
-                animation: move-right 60s linear infinite;
+            & p {
+                font-size: 0.85rem;
+                line-height: 1.4;
+                margin-top: 8px;
             }
         }
 
-        & .icons-list {
+        & .skills-groups {
             display: flex;
-            min-width: 100%;
-            gap: 12px;
+            flex-direction: column;
+            gap: 0.8rem;
+            overflow-y: auto;
+            flex: 1;
+            padding-right: 8px;
+
+            &::-webkit-scrollbar {
+                width: 4px;
+            }
+
+            &::-webkit-scrollbar-track {
+                background: var(--p-50);
+                border-radius: 10px;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                background: var(--main-gradient-color);
+                border-radius: 10px;
+
+                &:hover {
+                    background: #4b6dff;
+                }
+            }
+        }
+
+        & .skill-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
             flex-shrink: 0;
         }
 
-        & .icon-badges {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 1.14em;
-            border-radius: 12px;
-            padding: 0.6em 0;
-            width: 12em;
+        & .skill-group-title {
+            font-size: 0.8rem;
             font-weight: 700;
-            font-size: var(--caption-font-size);
             text-transform: uppercase;
-
-            & img {
-                height: 2em;
-            }
+            letter-spacing: 0.3px;
+            color: var(--main-gradient-color);
+            margin: 0;
         }
 
-        & .icon-badges:nth-child(even) {
-            background: var(--main-gradient-color);
-            color: white;
+        & .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
         }
 
-        & .icon-badges:nth-child(odd) {
-            background: white;
+        & .skill-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.35rem 0.7rem;
+            border-radius: 14px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            cursor: default;
             border: 1px solid var(--p-100);
+            background: white;
+            color: var(--n-700);
 
-            & span {
+            &:hover {
+                border-color: var(--main-gradient-color);
+                background: var(--p-50);
+                transform: translateY(-1px);
+                box-shadow: 0 2px 8px rgba(75, 107, 255, 0.12);
+            }
+
+            &:nth-child(even) {
                 background: var(--main-gradient-color);
-                color: transparent;
-                background-clip: text;
+                color: white;
+                border-color: var(--main-gradient-color);
+
+                &:hover {
+                    background: #3a55d3;
+                    box-shadow: 0 2px 8px rgba(75, 107, 255, 0.25);
+                }
             }
         }
     }
 
     &:nth-child(3) {
-        grid-column: span 2;
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        justify-content: space-between;
-
-        & .softSkills__container {
-            position: relative;
-            flex: 1;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-content: center;
-            gap: 8px;
-            margin-top: 8px;
-        }
-
-        & .softSkills_badge {
-            height: 36px;
-            width: 244px;
-            border: 1px solid var(--p-100);
-            border-radius: 24px;
-            background-color: white;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: var(--caption-font-size);
-            font-weight: 600;
-            text-transform: capitalize;
-            position: absolute;
-
-            & p {
-                background: var(--main-gradient-color);
-                color: transparent;
-                background-clip: text;
-            }
-
-            &:nth-child(1) {
-                top: 20%;
-                left: 10%;
-                transform: rotate(-2deg);
-            }
-
-            &:nth-child(2) {
-                bottom: 10%;
-                left: 20%;
-                transform: rotate(2deg);
-            }
-
-            &:nth-child(3) {
-                top: 25%;
-                right: 20%;
-                transform: rotate(-2deg);
-            }
-
-            &:nth-child(4) {
-                bottom: 10%;
-                right: 5%;
-                transform: rotate(2deg);
-            }
-        }
-
-        & .softSkills__book_icons {
-            position: relative;
-            height: 100%;
-            width: 100%;
-
-            & img {
-                height: 40px;
-                width: 40px;
-                position: absolute;
-
-                &:nth-child(1) {
-                    top: 20px;
-                    left: 50px;
-                    transform: scaleX(-1) translateY(5px);
-                }
-
-                &:nth-child(2) {
-                    top: 40%;
-                    left: 45%;
-                    transform: rotate(120deg);
-                }
-
-                &:nth-child(3) {
-                    top: 10%;
-                    right: 20%;
-                }
-
-                &:nth-child(4) {
-                    bottom: 20%;
-                    right: 5%;
-                    transform: scaleX(-1);
-                    transform: rotate(-40deg);
-                }
-            }
-        }
+        display: none;
     }
 
     &:nth-child(4) {
-        background: url("../../assets/cat3.jpeg") center / cover no-repeat;
-        border: none;
+        display: none;
+    }
+}
+
+/* Soft Skills Section */
+.softSkills__section {
+    margin-top: 24px;
+}
+
+.softSkills__grid_item {
+    overflow: hidden;
+    border: 2px solid var(--p-100);
+    border-radius: 24px;
+    background-color: var(--p-20);
+    padding: 2rem 2rem;
+    box-shadow: 0px 2px 4px hsla(233, 45%, 20%, 0.1);
+
+    & .skills__grid_item_header {
+        margin-bottom: 1.5rem;
+
+        & h2 {
+            font-size: 1.5rem;
+        }
+
+        & p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-top: 8px;
+        }
+    }
+
+    & .softSkills__container {
+        position: relative;
+        flex: 1;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-content: center;
+        gap: 12px;
+        min-height: 100px;
+    }
+
+    & .softSkills_badge {
+        height: 44px;
+        padding: 0.5rem 1rem;
+        border: 2px solid var(--p-100);
+        border-radius: 24px;
+        background-color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: capitalize;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+
+        & p {
+            background: var(--main-gradient-color);
+            color: transparent;
+            background-clip: text;
+            margin: 0;
+        }
 
         &:hover {
-            background-image: url("../../assets/cat2.jpeg");
+            border-color: var(--main-gradient-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(75, 107, 255, 0.15);
+        }
+    }
+
+    & .softSkills__book_icons {
+        position: absolute;
+        bottom: 20px;
+        right: 30px;
+        display: flex;
+        gap: 8px;
+
+        & img {
+            height: 32px;
+            width: 32px;
+            opacity: 0.6;
+            transition: opacity 0.3s ease;
+
+            &:hover {
+                opacity: 1;
+            }
         }
     }
 }
